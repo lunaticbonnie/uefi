@@ -1,6 +1,6 @@
-BUILD_DIR :: "dist/EFI/BOOT"
+BUILD_DIR :: "dist"
 MAKE_SSD :: "qemu-img create -f raw ssd.img 100M"
-BUILD_EFI :: "odin build kernel -target:uefi_amd64 -out:$$BUILD_DIR/BOOTX64.efi"
+BUILD_EFI :: "odin build kernel -target:uefi_amd64 -out:$$BUILD_DIR/BOOTX64.EFI"
 QEMU_DIR :: "C:/Program Files/qemu/share" // /usr/share/ovmf on linux
 OVMF_DRIVE :: "'if=pflash,format=raw,unit=0,file=$$QEMU_DIR/edk2-x86_64-code.fd,readonly=on'"
 
@@ -15,6 +15,7 @@ run:
   ? mkdir $$BUILD_DIR
   $$BUILD_EFI
   $$MAKE_SSD
+  // TODO: test a linux distro .img first
   // TODO: how do we make a .img from a .efi???
   run_vm := "qemu-system-x86_64 -machine q35 -m 32 `
     -net none `
