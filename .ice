@@ -15,7 +15,7 @@ run:
   ? mkdir $$BUILD_DIR
   $$BUILD_EFI
   $$MAKE_SSD
-  // TODO: how do we make a .iso from a .efi???
+  // TODO: how do we make a .img from a .efi???
   run_vm := "qemu-system-x86_64 -machine q35 -m 32 `
     -net none `
     -drive $$OVMF_DRIVE `
