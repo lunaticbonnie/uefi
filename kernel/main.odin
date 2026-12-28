@@ -11,5 +11,8 @@ main :: proc() {
   system_table.ConOut->OutputString("Hello, world!\r\n\r\n")
   system_table.ConOut->SetAttribute(uefi.EFI_TEXT_ATTR(uefi.EFI_RED, uefi.EFI_BLACK))
   system_table.ConOut->OutputString("Press any key to shutdown...\r\n\r\n")
-  for {}
+  key: uefi.EFI_INPUT_KEY
+  for {
+    system_table.ConIn->ReadKeyStroke(&key)
+  }
 }
