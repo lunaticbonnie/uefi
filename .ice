@@ -8,7 +8,7 @@ OVMF_DRIVE :: "'if=pflash,format=raw,unit=0,file=$$QEMU_DIR/edk2-x86_64-code.fd,
 run-uefi-shell: // UEFI shell should report EDK II
   qemu-system-x86_64 -drive $$OVMF_DRIVE -net none
 build-raw:
-  odin build kernel -target:windows_amd64 -extra-linker-flags:"-subsystem:efi_application -no-entry-point -entry:efi_main -out:BOOTX64.EFI -nodefaultlib
+  odin build kernel -out:BOOTX64.EFI -target:windows_amd64 -extra-linker-flags:"-subsystem:efi_application -no-entry-point -entry:efi_main -nodefaultlib
 build: // Requires Odin 2026-12-25 or higher
   ? mkdir $$BUILD_DIR
   $$BUILD_EFI
