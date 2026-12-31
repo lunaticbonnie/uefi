@@ -29,3 +29,6 @@ run-arch:
     -drive $$OVMF_DRIVE
     -cdrom archlinux-x86_64.iso"
   $$Run_vm
+check-iso:
+  //wsl -c "sgdisk -O tmp/OS.iso"
+  // sgdisk -p?
