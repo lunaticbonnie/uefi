@@ -104,9 +104,10 @@ disk_writeGPTimage :: proc(image_size: u64) {
   }
   disk_writeGPTheader()
   disk_writeGPTtable()
+  // write data
+  disk_writePartition(esp_partition)
+  disk_writePartition(data_partition)
   // write backup GPT table
   disk_writeGPTtable()
   disk_writeGPTheader()
-  slice := image[size_of(disk_MBR):]
-  slice = disk_writeGPTtable()
 }
