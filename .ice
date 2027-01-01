@@ -1,3 +1,4 @@
+// https://github.com/Patrolin/justice
 BUILD_DIR :: "dist"
 MAKE_SSD :: "qemu-img create -f raw ssd.img 100M"
 BUILD_EFI :: "odin build kernel -target:uefi_amd64 -out:$$BUILD_DIR/BOOTX64.EFI"
