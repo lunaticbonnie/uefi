@@ -120,3 +120,34 @@ atomic_sub :: #force_inline proc "contextless" (ptr: ^$T, offset: T) -> T {
 atomic_compare_exchange :: #force_inline proc "contextless" (ptr: ^$T, from, to: T) -> (old_value: T, ok: bool) {
   return intrinsics.atomic_compare_exchange_weak_explicit(ptr, from, to, .Acq_Rel, .Acquire)
 }
+
+// RFC 9562: UUIDs
+UUID :: struct #raw_union {
+  UUIDdata,
+  UUIDv4,
+  UUIDv7,
+}
+UUIDdata :: struct {
+  A: u32le,
+  B: u16le,
+  version_and_C: u16le, // top 4 bits = version
+  variant_and_D: u16le, // top 2 bits = variant
+  E: [6]byte,
+}
+#assert(size_of(UUIDdata) == 16)
+UUIDv4 :: struct #packed {
+  rand_a: [6]byte,
+  version_and_rand_b: u16le,
+  variant_and_rand_c: [8]byte,
+}
+#assert(size_of(UUIDv4) == 16)
+#assert(offset_of(UUIDv4, version_and_rand_b) == offset_of(UUIDdata, version_and_C))
+UUIDv7 :: struct #packed {
+  unix_ms_high: u32le,
+  unix_ms_low: u16le,
+  version_and_ms_fraction: u16le,
+  variant_and_rand_b: u64le,
+}
+#assert(size_of(UUIDv7) == 16)
+#assert(offset_of(UUIDv7, version_and_ms_fraction) == offset_of(UUIDdata, version_and_C))
+// TODO: generate UUIDs

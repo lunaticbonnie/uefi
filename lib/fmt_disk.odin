@@ -5,9 +5,12 @@ disk_PartitionType :: enum u8 {
   ProtectiveMBR = 0xEE,
   EFI = 0xEE,
 }
-EFI_GUID :: win.GUID{0xC12A7328, 0xF81F, 0x11D2, {0xBA, 0x4B, 0x00, 0xA0, 0xC9, 0x3E, 0xC9, 0x3B}}
+@(private="file")
+EFI_GUID :: UUIDdata{0xC12A7328, 0xF81F, 0x11D2, 0xBA4B, {0x00, 0xA0, 0xC9, 0x3E, 0xC9, 0x3B}}
 
+@(private="file")
 LBA_SIZE :: 512
+@(private="file")
 bytesToLBAs_alignForward :: proc(size: u64) -> u64 {
   return u64((size + LBA_SIZE-1) / LBA_SIZE)
 }
@@ -88,7 +91,7 @@ disk_writeGPTimage :: proc(image_size: u64) {
       backup_LBA = u64le(image_LBA_count - 1),
       first_usable_LBA = u64le(2 + gpt_table_LBAs),
       last_usable_LBA = u64le(image_LBA_count - 2 - gpt_table_LBAs),
-      guid = disk_randomGUID(), // TODO: GUID from timestamp?
+      guid = disk_randomGUID(), // TODO: GUIDv7 from timestamp?
       partition_table_LBA = 2,
       entry_count = 128,
       entry_size = 128,
