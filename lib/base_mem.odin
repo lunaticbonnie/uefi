@@ -123,9 +123,9 @@ atomic_compare_exchange :: #force_inline proc "contextless" (ptr: ^$T, from, to:
 
 // RFC 9562: UUIDs
 UUID :: struct #raw_union {
-  UUIDdata,
-  UUIDv4,
-  UUIDv7,
+  UUIDdata: UUIDdata,
+  UUIDv4: UUIDv4,
+  UUIDv7: UUIDv7,
 }
 UUIDdata :: struct {
   A: u32le,

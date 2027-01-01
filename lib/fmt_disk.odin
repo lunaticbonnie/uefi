@@ -1,5 +1,5 @@
 package lib
-import "vendor/win"
+import "core:encoding/uuid"
 
 disk_PartitionType :: enum u8 {
   ProtectiveMBR = 0xEE,
@@ -50,11 +50,15 @@ disk_GPT_header :: struct #packed {
 }
 disk_GPT_headerV1 :: struct #packed {
   current_LBA, backup_LBA, first_usable_LBA, last_usable_LBA: u64le,
-  guid: win.GUID,
+  uuid: UUID,
   partition_table_LBA: u64le,
   entry_count, entry_size, entries_crc: u32le,
 }
 #assert(size_of(disk_GPT_header) == 512)
+disk_randomUUID :: proc() -> (result: UUID) {
+  result.UUIDv7 = transmute(UUIDv7)(uuid.generate_v7_basic())
+  return
+}
 
 /* https://uefi.org/specifications */
 disk_writeGPTimage :: proc(image_size: u64) {
@@ -91,7 +95,7 @@ disk_writeGPTimage :: proc(image_size: u64) {
       backup_LBA = u64le(image_LBA_count - 1),
       first_usable_LBA = u64le(2 + gpt_table_LBAs),
       last_usable_LBA = u64le(image_LBA_count - 2 - gpt_table_LBAs),
-      guid = disk_randomGUID(), // TODO: GUIDv7 from timestamp?
+      uuid = disk_randomUUID(),
       partition_table_LBA = 2,
       entry_count = 128,
       entry_size = 128,
