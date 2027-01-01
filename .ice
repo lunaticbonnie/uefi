@@ -18,11 +18,11 @@ run:
   $$BUILD_EFI
   //$$MAKE_SSD
   // TODO: how to convert .efi to .iso???
-  Run_vm :: "qemu-system-x86_64 -machine q35 -m 32 `
-    -net none `
-    -drive $$OVMF_DRIVE `
+  Run_vm :: "qemu-system-x86_64 -machine q35 -m 32
+    -net none
+    -drive $$OVMF_DRIVE
     -drive format=raw,file=fat:rw:dist"
-  // -drive format=raw,file=ssd.img `
+  // -drive format=raw,file=ssd.img
   $$Run_vm
 run-arch:
   Run_vm :: "qemu-system-x86_64 -machine q35 -m 4096
