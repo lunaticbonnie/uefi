@@ -1,6 +1,8 @@
 package lib
 import "core:encoding/uuid"
 
+/* https://uefi.org/specifications */
+
 disk_PartitionType :: enum u8 {
   ProtectiveMBR = 0xEE,
   EFI = 0xEE,
@@ -60,7 +62,6 @@ disk_randomUUID :: proc() -> (result: UUID) {
   return
 }
 
-/* https://uefi.org/specifications */
 disk_writeGPTimage :: proc(image_size: u64) {
   image_LBA_count := bytesToLBAs_alignForward(image_size)
   image, image_err := make([]byte, image_LBA_count*LBA_SIZE)
